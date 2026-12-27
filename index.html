@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101513">
+  <title>AFTERLIGHT — Dead City</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="view"></canvas>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><span>AFTERLIGHT<small>DEAD CITY · SURVIVAL SIM</small></span></div>
+      <div class="district"><span class="pulse"></span><span id="districtName">OLD TOWN</span><i> / </i><span id="coords">SECTOR 04—12</span></div>
+      <div class="clock"><span class="sun-icon">◒</span><span id="clock">06:42</span><span id="weather">OVERCAST</span></div>
+    </div>
+    <section class="survival">
+      <div class="meter"><div class="meter-head"><span>VITALS</span><b id="healthNum">100</b></div><div class="track"><i id="healthBar" class="health-fill"></i></div></div>
+      <div class="meter"><div class="meter-head"><span>STAMINA</span><b id="staminaNum">100</b></div><div class="track"><i id="staminaBar" class="stamina-fill"></i></div></div>
+      <div class="needs"><div class="need"><span>⌁</span><div class="need-track"><i id="foodBar"></i></div><b id="foodNum">82</b></div><div class="need"><span>◉</span><div class="need-track"><i id="waterBar"></i></div><b id="waterNum">76</b></div></div>
+    </section>
+    <div class="right-rail"><button class="rail-button" id="mapButton" title="Map (M)"><span>▦</span><small>M</small></button><button class="rail-button" id="inventoryButton" title="Inventory (I)"><span>▤</span><small>I</small></button><button class="rail-button" id="craftButton" title="Crafting (C)"><span>⚒</span><small>C</small></button><button class="rail-button" id="buildButton" title="Build (B)"><span>⌂</span><small>B</small></button></div>
+    <div class="world-marker" id="worldMarker"><span class="marker-dot"></span><div><b id="markerTitle">SUPPLY CRATE</b><small id="markerSub">[ E ] SEARCH</small></div></div>
+    <div class="crosshair"><i></i><i></i></div>
+    <section class="bottom-hud">
+      <div class="weapon"><div class="weapon-icon">⌁</div><div><small>ACTIVE WEAPON</small><b id="weaponName">SERVICE PISTOL</b></div><div class="ammo"><b id="ammo">12</b><i>/</i><span id="reserve">36</span><small>9MM</small></div></div>
+      <div class="hotbar"><div class="slot active"><small>1</small><span>◈</span></div><div class="slot"><small>2</small><span>╱</span></div><div class="slot"><small>3</small><span>✚</span></div><div class="slot"><small>4</small><span>▰</span></div><div class="slot"><small>5</small><span>⌂</span></div></div>
+      <div class="objective"><small>FIELD NOTE 01</small><b>Find shelter before nightfall</b><div><i></i><span id="objectiveHint">SCAVENGE THE BLOCK · 0 / 3 SUPPLIES</span></div></div>
+    </section>
+    <div id="toast" class="toast"></div>
+    <div id="damageFlash"></div>
+    <div id="overlay" class="overlay">
+      <div class="intro-card">
+        <div class="intro-eyebrow"><span></span> DAY 01 · 06:42 AM · CIVILIZATION LOST</div>
+        <h1>THE CITY<br><em>REMEMBERS.</em></h1>
+        <p>Three weeks since the sirens stopped. Somewhere in these streets, there's still a reason to keep going.</p>
+        <button id="startButton" class="primary-button">ENTER THE DEAD CITY <span>→</span></button>
+        <div class="control-hint"><span>W A S D</span> MOVE <b>·</b> <span>MOUSE</span> LOOK <b>·</b> <span>CLICK</span> FIRE <b>·</b> <span>E</span> INTERACT</div>
+        <div class="intro-foot"><span>LAST KNOWN SAFEHOUSE <b>—</b> 2.4 KM EAST</span><span>BUILD 0.9.4 <b>◈</b> SINGLE SURVIVOR</span></div>
+      </div>
+      <div class="overlay-side"><span class="side-line"></span><span>NO ONE IS COMING.</span><span class="side-line"></span></div>
+    </div>
+    <section id="panel" class="panel hidden"><div class="panel-card"><button class="close-panel" id="closePanel">×</button><div class="panel-kicker" id="panelKicker">FIELD KIT</div><h2 id="panelTitle">INVENTORY</h2><div id="panelContent"></div></div></section>
+    <div id="deathScreen" class="death-screen hidden"><div>DAY <b id="deathDay">01</b> · RUN ENDED</div><h2>THE CITY<br><em>KEEPS YOU.</em></h2><button class="primary-button" id="restartButton">TRY AGAIN <span>↻</span></button></div>
+    <footer><span>WIND CARRIES SOUND. <b>KEEP MOVING.</b></span><span id="saveStatus">AUTOSAVE ENABLED</span></footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
